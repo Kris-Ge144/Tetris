@@ -1,6 +1,8 @@
 package tetrisController;
 
 
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 import javax.swing.Timer;
 
@@ -15,10 +17,47 @@ public class GameLoop {
 	private Timer timer;
 	private GameView view;
 	
+	
 	public GameLoop() {
 		board = new Board(20, 10);
 		current = BlockModel.random();
 		view = new GameView(board, current);
+		
+		view.setFocusable(true);
+		view.requestFocusInWindow();
+		view.addKeyListener(new KeyAdapter() {
+		    
+			@Override
+		    public void keyPressed(KeyEvent e) {
+		        switch (e.getKeyCode()) {
+		            case KeyEvent.VK_LEFT:
+		                if (board.canMoveLeft(current)) {
+		                    current.x--;
+		                }
+		                break;
+		            case KeyEvent.VK_RIGHT:
+		                if (board.canMoveRight(current)) {
+		                    current.x++;
+		                }
+		                break;
+		            case KeyEvent.VK_UP:
+		                // Versuch, gedrehten Block zu platzieren
+		                current.rotate();
+		                if (!board.canPlace(current, current.x, current.y)) {
+		                    // Rotation rückgängig machen, wenn nicht passt
+		                    // (3x drehen ist 1x zurück)
+		                    current.rotate();
+		                    current.rotate();
+		                    current.rotate();
+		                }
+		                break;
+		            case KeyEvent.VK_DOWN:
+		                update(); // schneller fallen lassen
+		                break;
+		        }
+		        view.repaint();
+		    }
+		});
 		
 		timer = new Timer(500, e -> update());
 		timer.start();
@@ -45,5 +84,6 @@ public class GameLoop {
 	public GameView getView() {
 		return view;
 	}
-
+		
 }
+

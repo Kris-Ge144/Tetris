@@ -24,7 +24,15 @@ public class BlockModel {
 	}
 	
 	public static BlockModel random() {
-		return new BlockModel(new int[][] {{1, 1, 1, 1}});
+		int[][][] shapes = {
+				{{1,1,1,1}},
+				{{1,1}, {1,1}},
+				{{0,1,0}, {1,1,1}},
+				{{1,0,0}, {1,1,1}},
+				{{0,0,1}, {1,1,1}},
+		};
+		int i = (int)(Math.random()* shapes.length);
+		return new BlockModel(shapes[i]);
 	}
 	
 	public void moveDown() {
