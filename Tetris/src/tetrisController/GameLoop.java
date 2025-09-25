@@ -69,15 +69,17 @@ public class GameLoop {
 			board.clearFullRows();
 			
 			current = BlockModel.random();
+			view.setCurrent(current);
 			
 			if (!board.canSpawn(current)) {
 				timer.stop();
 				System.out.println("Game Over");
 			}
+			view.repaint();
 		} else {
 			current.moveDown();
+			view.repaint();
 		}
-		
 		view.repaint();
 	}
 	

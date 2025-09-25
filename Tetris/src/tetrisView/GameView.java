@@ -15,6 +15,15 @@ public class GameView extends JPanel{
 	private Board board;
 	private BlockModel current;
 	
+	public GameView(Board board, BlockModel current) {
+		this.board = board;
+		this.current = current;
+	}
+	
+	public void setCurrent(BlockModel current) {
+		this.current = current;
+	}
+	
 	@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
@@ -42,10 +51,6 @@ public class GameView extends JPanel{
 	}
 		
 	}
-	public GameView(Board board, BlockModel current) {
-		this.board = board;
-		this.current = current;
-		
-	}
+
 		
 }
