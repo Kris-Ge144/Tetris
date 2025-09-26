@@ -1,17 +1,17 @@
 package tetrisView;
 
+import java.awt.Color;
 import java.awt.Graphics;
 
 import javax.swing.JPanel;
 
 import tetrisModel.BlockModel;
 import tetrisModel.Board;
+import tetrisModel.ScoreManager;
 
 public class GameView extends JPanel{
 	
 	private final int TILE_SIZE = 30;
-	private final int ROWS = 20;
-	private final int COLS = 10;
 	private Board board;
 	private BlockModel current;
 	
@@ -27,6 +27,10 @@ public class GameView extends JPanel{
 	@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
+		
+		g.setColor(Color.BLACK);
+		g.drawString("Score: " + ScoreManager.getScore(), 10, 20);
+		g.drawString("Highscore: " + ScoreManager.getHighscore(), 150, 20);
 
 		for (int r = 0; r < board.getRows(); r++) {
 			for (int c = 0; c < board.getCols(); c++) {

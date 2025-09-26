@@ -1,5 +1,7 @@
 package tetrisModel;
 
+import tetrisView.GameView;
+
 public class Board {
 
     private int rows;
@@ -60,16 +62,22 @@ public class Board {
         }
     }
 
-    public void clearFullRows() {
+    public int clearFullRows() {
+    	int cleared = 0;
+    	
         for (int r = rows - 1; r >= 0; r--) {
             boolean full = true;
+            
             for (int c = 0; c < cols; c++) {
                 if (grid[r][c] == 0) {
                     full = false;
                     break;
                 }
             }
+            
             if (full) {
+            	cleared++;
+            	
                 // Zeile entfernen und alles nach unten schieben
                 for (int row = r; row > 0; row--) {
                     grid[row] = grid[row - 1].clone();
@@ -78,6 +86,7 @@ public class Board {
                 r++; // gleiche Zeile nochmal prüfen
             }
         }
+        return cleared;
     }
 
     public boolean canSpawn(BlockModel block) {

@@ -8,6 +8,7 @@ import javax.swing.Timer;
 
 import tetrisModel.BlockModel;
 import tetrisModel.Board;
+import tetrisModel.ScoreManager;
 import tetrisView.GameView;
 
 public class GameLoop {
@@ -22,7 +23,8 @@ public class GameLoop {
 		board = new Board(20, 10);
 		current = BlockModel.random();
 		view = new GameView(board, current);
-		
+	
+		ScoreManager.resetScore();
 		view.setFocusable(true);
 		view.requestFocusInWindow();
 		view.addKeyListener(new KeyAdapter() {
@@ -66,7 +68,11 @@ public class GameLoop {
 	private void update() {
 		if (!board.canMoveDown(current)) {
 			board.merge(current);
-			board.clearFullRows();
+			
+			int cleared = board.clearFullRows();
+				if (cleared > 0) {
+					ScoreManager.addScore(cleared * 100);
+				}
 			
 			current = BlockModel.random();
 			view.setCurrent(current);
@@ -74,6 +80,7 @@ public class GameLoop {
 			if (!board.canSpawn(current)) {
 				timer.stop();
 				System.out.println("Game Over");
+				ScoreManager.saveOnExit();
 			}
 			view.repaint();
 		} else {
